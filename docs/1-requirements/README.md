@@ -8,33 +8,42 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
 
 | Actor | Kind | What they want from the system |
 |---|---|---|
-| **Role One** | primary, a person | _TODO_ |
-| **Role Two** | primary, a person | _TODO_ |
-| **External System** | supporting, an external system | _TODO: what the system uses it for_ |
+| **Employee** | primary, a person | Подавати заявки на технічну підтримку, відстежувати їхній стан та закривати після вирішення проблеми. |
+| **SupportEngineer** | primary, a person | Переглядати доступні заявки, призначати їх собі та вирішувати технічні проблеми. |
+| **EmailService** | supporting, an external system | Надсилати електронні повідомлення про створення, вирішення та закриття заявок. |
 
-## Use case specification: UC2 Do Something Else
-
-<!-- Replace the title with the number and the name of YOUR main use case — the same name as in the diagram. -->
+## Use case specification: UC1 Submit Ticket
 
 | Field | Content |
 |---|---|
-| **Primary actor** | _TODO: the actor who starts the use case_ |
+| **Primary actor** | Employee |
 | **Level** | user goal |
-| **Precondition** | _TODO: what is already true before the use case starts (for example: the customer is signed in)_ |
-| **Success guarantee** | _TODO: what is true in the system after success — something you could check in the database_ |
+| **Precondition** | Працівник авторизований у системі. |
+| **Success guarantee** | У базі даних збережено нову заявку Ticket, пов'язану з працівником, яка містить назву, опис проблеми та має статус Open. |
 
 **Main success scenario**
 
-1. _TODO: Role One does …_
-2. _TODO: System does …_
-3. _TODO_
-4. _TODO_
-5. _TODO_
+1. Employee ініціює подання нової заявки на технічну підтримку.
+2. Employee надає назву та опис технічної проблеми й подає заявку.
+3. System перевіряє, що назва та опис проблеми не є порожніми.
+4. System зберігає нову заявку Ticket зі статусом Open та пов'язує її з Employee.
+5. System надсилає працівнику повідомлення про створення заявки через EmailService.
+6. System повідомляє працівника про успішне створення заявки, її унікальний ідентифікатор та поточний статус.
 
 **Extensions**
 
-- **2a.** _TODO: the condition_:
-  _TODO: what the system does. The use case continues at step … / The use case ends._
-- **4a.** _TODO_
+- **3a.** Назва або опис технічної проблеми відсутні або містять лише пробіли:
+  System повідомляє працівника про необхідність заповнення обов'язкових даних. Заявка не створюється. Сценарій продовжується з кроку 2.
 
-**Words used above.** _TODO (optional): every word that a reader could understand in two ways, with one meaning._
+- **4a.** Виникла помилка під час збереження заявки в базі даних:
+  System повідомляє працівника про неможливість створення заявки. Заявка не зберігається, електронне повідомлення не надсилається. Сценарій завершується невдало.
+
+- **5a.** EmailService недоступний або не вдалося надіслати електронне повідомлення:
+  System зберігає створену заявку зі статусом Open та повідомляє працівника про помилку надсилання електронного повідомлення. Сценарій продовжується з кроку 6.
+
+**Words used above.**
+
+- **Ticket** — заявка працівника на вирішення технічної проблеми.
+- **Employee** — працівник організації, який користується системою технічної підтримки.
+- **Open** — початковий статус новоствореної заявки, яка ще не призначена інженеру.
+- **EmailService** — зовнішній сервіс надсилання електронних повідомлень.
