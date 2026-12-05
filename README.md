@@ -1,15 +1,18 @@
-# Name of Your System
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+# IT Help Desk
+
+IT Help Desk — це система реєстрації та обробки заявок на технічну підтримку працівників організації.
+Системою користуються працівники, які повідомляють про технічні проблеми, та інженери технічної підтримки, які займаються їх вирішенням.
+Без централізованої системи працівники повідомляють про проблеми через електронну пошту, телефон або месенджери, через що заявки можуть губитися, а їхній статус залишається невідомим.
+IT Help Desk забезпечує централізоване зберігання заявок, контроль їхнього опрацювання та інформування користувачів про зміни статусу.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Serhii Aftanas, ІПЗ-31 |
+| **Roles** | Employee, SupportEngineer |
+| **Main use case** | Submit Ticket |
+| **Entity with a life cycle** | Ticket: Open → InProgress → Resolved → Closed |
+| **External system** | EmailService |
 
 ## Labs
 
@@ -25,12 +28,7 @@ How AI was used: [docs/ai-log.md](docs/ai-log.md).
 
 ## Business rules
 
-The rules of your subject area that the system must keep, whoever uses it. Write two in Lab 1; add a row whenever
-you find another one (a guard or a time event of your state machine in Lab 3 is a business rule too).
-
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
-
-<!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
+| BR-1 | Кожна заявка повинна містити непорожню назву та опис технічної проблеми. |
+| BR-2 | Кожна нова заявка створюється зі статусом Open. |
