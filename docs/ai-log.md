@@ -14,3 +14,14 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I rejected, and why** | No examples available |
 
 <!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
+
+## Lab 2 — 06.12.2026
+
+| | |
+|---|---|
+| **Tool** | ChatGPT |
+| **What I asked** | Requested assistance with reviewing project files for correctness and compliance with the laboratory requirements. |
+| **What I accepted** | I accepted the items that, in my opinion, were better suited for the project's implementation and met the requirements. |
+| **What I rejected, and why** | No suggestions were rejected |
+
+<!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
