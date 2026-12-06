@@ -25,3 +25,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I rejected, and why** | No suggestions were rejected |
 
 <!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
+
+## Lab 3 — 06.12.2026
+
+| | |
+|---|---|
+| **Tool** | ChatGPT |
+| **What I asked** | Requested assistance with reviewing the sequence diagram, state machine, state-event table, findings, and test scenarios for correctness and compliance with the laboratory requirements. |
+| **What I accepted** | Accepted the proposed sequence diagram, state transitions, guards, effects, business rules, and solutions to potential system behavior issues. Verified both diagrams using Mermaid Live Editor. |
+| **What I rejected, and why** | No suggestions were rejected. |
