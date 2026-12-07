@@ -1,30 +1,30 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "IT Help Desk" "A system for submitting and processing technical support tickets." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        employee = person "Employee" "Submits, tracks and closes technical support tickets."
+        supportEngineer = person "SupportEngineer" "Browses, assigns and resolves technical support tickets."
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        helpDesk = softwareSystem "IT Help Desk" "Manages technical support tickets and their life cycle." {
+            webApp = container "WebApp" "Provides a user interface for employees and support engineers." "HTML, CSS, JavaScript" "Browser"
+            api = container "API" "Processes requests, enforces business rules and manages the ticket life cycle." "Python, Flask"
+            database = container "Database" "Stores employees, support engineers, tickets, categories and resolutions." "SQLite" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        emailService = softwareSystem "EmailService" "Delivers email notifications about ticket creation, resolution and closure." "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
-        webApp -> api "Calls" "JSON/HTTP"
-        api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        employee -> webApp "Submits, tracks and closes tickets"
+        supportEngineer -> webApp "Browses, assigns and resolves tickets"
+        webApp -> api "Submits requests and retrieves ticket information" "JSON/HTTP"
+        api -> database "Reads and writes ticket data" "SQL"
+        api -> emailService "Sends ticket notifications through" "SMTP"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext helpDesk "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+        container helpDesk "containers" {
             include *
             autolayout tb
         }

@@ -1,7 +1,6 @@
 # Lab 4 — Architecture
 
-The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Both pictures below are **views of that
-one model**, exported from it.
+The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Both pictures below are **views of that one model**, exported from it.
 
 ## System context view
 
@@ -13,22 +12,28 @@ one model**, exported from it.
 
 | Container | Technology | What it is responsible for |
 |---|---|---|
-| **Web App** | _TODO_ | _TODO_ |
-| **API** | _TODO_ | _TODO_ |
-| **Database** | _TODO_ | _TODO_ |
+| **WebApp** | HTML, CSS, JavaScript | Забезпечує взаємодію працівників та інженерів із системою, надсилає запити до API та відображає результати операцій. |
+| **API** | Python, Flask | Реалізує REST API, перевіряє вхідні дані, забезпечує виконання бізнес-правил, керує життєвим циклом заявок, взаємодіє з Database та EmailService. |
+| **Database** | SQLite | Забезпечує зберігання даних про працівників, інженерів, заявки, категорії та результати вирішення технічних проблем, а також цілісність даних. |
 
-## ADR-001 — TODO: the decision, as one short sentence
+## ADR-001 — Using SQLite as the database
 
 **Status:** accepted
 
-**Context.** _TODO: the situation that makes a decision necessary, and what makes it hard. Refer to your models:
-a use case step, an extension, a business rule._
+**Context.** Система IT Help Desk потребує реляційної бази даних для зберігання заявок та пов'язаних із ними сутностей. Відповідно до кроку 4 сценарію UC1 Submit Ticket, система повинна зберігати нову заявку зі статусом Open. База даних повинна забезпечувати цілісність даних відповідно до ERD та підтримувати виконання бізнес-правил BR-1, BR-2, BR-3 і BR-4. Оскільки проєкт має невеликий масштаб, необхідно обрати рішення, яке не потребуватиме складного налаштування та розгортання.
 
-**Decision.** _TODO: what you decided, in the active voice: "The API …"._
+**Decision.** API використовуватиме SQLite як реляційну базу даних. Взаємодія з базою даних здійснюватиметься за допомогою SQL та модуля sqlite3 мови Python. Для забезпечення цілісності даних використовуватимуться первинні та зовнішні ключі, обмеження NOT NULL, UNIQUE, CHECK і транзакції.
 
 **Consequences.**
 
-- ✓ _TODO: what becomes easier or safer_
-- ✗ _TODO: what becomes harder — every real decision has a price_
+- ✓ Відсутня необхідність встановлювати та запускати окремий сервер бази даних.
+- ✓ Спрощується налаштування, розгортання та тестування системи.
+- ✓ Підтримуються реляційні зв'язки, обмеження цілісності та транзакції.
+- ✓ Базу даних можна легко використовувати в локальному середовищі розробки.
+- ✗ Обмежені можливості одночасного запису даних порівняно з PostgreSQL.
+- ✗ У разі значного збільшення кількості користувачів може виникнути необхідність переходу на серверну СУБД.
+- ✗ Необхідно явно вмикати перевірку зовнішніх ключів для кожного підключення до бази даних.
 
-**Alternatives that were rejected.** _TODO (optional): what else you considered, and why not._
+**Alternatives that were rejected.** Розглядалося використання PostgreSQL. Ця СУБД має кращі можливості для одночасного опрацювання великої кількості запитів та масштабування системи. Однак вона потребує налаштування та підтримки окремого сервера бази даних, що є зайвим для поточного масштабу проєкту.
+
+The decision is reflected in the Container View, where SQLite is specified as the technology of the Database container.
